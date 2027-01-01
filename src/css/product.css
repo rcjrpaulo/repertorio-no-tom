@@ -1,0 +1,389 @@
+/* What only this product has: the song with chords, the setlist and the stage. */
+
+/* ---------- small pieces ---------- */
+.actions.spaced {
+  margin-bottom: 1rem;
+}
+.actions.centered {
+  justify-content: center;
+}
+.screen > .hint {
+  margin-bottom: 1rem;
+}
+.pre-line {
+  white-space: pre-line;
+}
+.back {
+  margin-top: 1.5rem;
+}
+.row-link {
+  display: grid;
+  flex: 1 1 8rem;
+  gap: 0.1rem;
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.row-link .hint {
+  margin: 0;
+}
+a.row-link {
+  min-height: 2.75rem;
+  align-content: center;
+}
+a.row-link:hover strong {
+  color: var(--accent);
+}
+.key-badge {
+  min-width: 2.9rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+}
+.search {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1rem;
+}
+@media (min-width: 40rem) {
+  .search {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+.is-app summary {
+  min-height: 2.75rem;
+  align-content: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+.is-app details > .grid {
+  margin-top: 0.8rem;
+}
+.is-app .sticky-action {
+  position: sticky;
+  bottom: calc(4.2rem + env(safe-area-inset-bottom));
+  display: grid;
+  margin-top: 1rem;
+}
+
+/* ---------- song with chords ---------- */
+.field textarea.sheet-input {
+  overflow-x: auto;
+  font:
+    0.95rem/1.5 ui-monospace,
+    'Roboto Mono',
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre;
+}
+.preview:not(:empty) {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+}
+.sheet-box {
+  margin-bottom: 1rem;
+  padding: 1.2rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  font-size: 1.1rem;
+}
+.sheet .sheet-line {
+  margin: 0 0 0.25em;
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+.sheet .with-chords {
+  padding-right: 1.3em; /* room for a chord that passes the last word */
+  white-space: normal;
+}
+.sheet .sheet-gap {
+  height: 1em;
+  margin: 0;
+}
+.sheet .sheet-section {
+  margin: 0.9em 0 0.2em;
+  color: var(--ink-2);
+  font: 700 0.8em var(--font);
+  letter-spacing: 0.04em;
+}
+.sheet .sheet-comment {
+  margin: 0.2em 0;
+  color: var(--ink-2);
+  font-style: italic;
+}
+.sheet .sheet-tab {
+  margin: 0;
+  overflow-x: auto;
+  font:
+    0.8em/1.35 ui-monospace,
+    'Roboto Mono',
+    Menlo,
+    Consolas,
+    monospace;
+}
+.sheet .chord {
+  color: var(--chord);
+  font-weight: 700;
+}
+.sheet-row .chord,
+.sheet-row span {
+  margin-right: 0.5em;
+}
+.word {
+  display: inline-block;
+  white-space: pre;
+}
+.cell {
+  position: relative;
+  display: inline-block;
+}
+.cell.chorded {
+  padding-top: 1.3em;
+}
+.cell .chord {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.cell.tight .chord {
+  position: static;
+  display: block;
+  margin-top: -1.3em;
+  height: 1.3em;
+  padding-right: 0.35em;
+}
+
+/* ---------- key of the song ---------- */
+.key-now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  align-items: baseline;
+}
+.key-big {
+  color: var(--accent);
+  font: 700 2.4rem/1 var(--font-title);
+}
+.shapes {
+  margin-bottom: 0.5rem;
+}
+.key-card > .field {
+  margin-bottom: 0.6rem;
+}
+.night-key {
+  margin-bottom: 1rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.chip {
+  min-height: 2.75rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.95rem var(--font);
+  cursor: pointer;
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------- setlist ---------- */
+.order-list > li {
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  padding: 0.4rem 0;
+}
+.order-list > .item-block {
+  margin-top: 0.8rem;
+  border-bottom: 3px solid var(--accent);
+}
+.order-list > .item-break {
+  border-bottom-style: dashed;
+}
+.order-list .item-break strong {
+  color: var(--ink-2);
+}
+.order-list .dragging {
+  background: var(--accent-soft);
+  outline: 2px solid var(--accent);
+}
+.grip {
+  display: grid;
+  flex: none;
+  gap: 4px;
+  align-content: center;
+  width: 1.9rem;
+  height: 2.75rem;
+  padding: 0 0.35rem;
+  cursor: grab;
+  touch-action: none;
+}
+.grip i {
+  height: 2px;
+  background: var(--ink-2);
+}
+.order-buttons {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+}
+.order-buttons .button {
+  width: 2.5rem;
+  padding: 0;
+}
+.paper-row + .paper-row {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- stage: always dark, whatever the theme of the device ---------- */
+body:has(.stage) {
+  overflow: hidden;
+}
+body:has(.stage) .app-bar,
+body:has(.stage) .app-nav {
+  display: none;
+}
+.stage {
+  --ink: #ffffff;
+  --ink-2: #c9c2b8;
+  --chord: #ffc04d;
+  --line: #4a4038;
+  --accent: #ffc04d;
+  position: fixed;
+  z-index: 15;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #000;
+  color: var(--ink);
+}
+.stage-top {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.stage-heading {
+  flex: 1;
+  min-width: 0;
+}
+.stage .stage-title {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.15rem;
+  text-overflow: ellipsis;
+  text-wrap: nowrap;
+  white-space: nowrap;
+}
+.stage-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8rem;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.stage-detail strong {
+  color: var(--accent);
+}
+.stage-message {
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  background: #4a3206;
+  font-size: 0.9rem;
+}
+.stage-message:empty {
+  display: none;
+}
+.beat {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 2px solid var(--ink-2);
+  border-radius: 50%;
+}
+.beat.on {
+  background: var(--ink);
+}
+.beat.accent {
+  background: var(--accent);
+}
+.beat[hidden] {
+  display: none;
+}
+.stage-sheet {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.8rem 1rem 3rem;
+}
+.stage-following {
+  margin: 2.5em 0 0;
+  padding-top: 1em;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.8em;
+}
+.stage-tools {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.stage-tool,
+.stage-move {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #1c1713;
+  color: var(--ink);
+  font: 600 0.95rem var(--font);
+  cursor: pointer;
+}
+.stage-tool {
+  min-width: 2.9rem;
+  min-height: 2.9rem;
+  padding: 0.2rem 0.6rem;
+}
+.stage-tools .stage-tool {
+  flex: 1 1 auto;
+}
+.stage-tool[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.stage-moves {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 0.5rem;
+  padding: 0 0.6rem 0.6rem;
+}
+.stage-move {
+  min-height: 4.2rem;
+  font-size: 1.2rem;
+}
+.stage-move:last-child {
+  background: var(--accent);
+  color: #241604;
+}
+.stage-move:disabled,
+.stage-tool:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
