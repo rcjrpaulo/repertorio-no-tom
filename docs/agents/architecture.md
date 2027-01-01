@@ -23,7 +23,26 @@ The arrow points to what is imported. ESLint blocks the opposite (`no-restricted
   `context.store.update(state => …)` and then `context.render()` or `context.go('route')`.
 - **`src/site/`** turns `content/` into pages. `scripts/` touches disk, network and Chrome.
 
-__PRODUCT_LAYERS__
+## This product
+
+```
+chords.js ◄── arrangement.js ◄── setlists.js ◄── documents.js (PDF)
+    ▲                                 ▲
+sheet.js ◄── export.js, songs.js ─────┤
+    ▲            import.js            │
+    └── src/ui/sheet-view.js       state.js (parseState, limits)
+```
+
+- **`chords.js`**: one chord at a time. Recognizes, transposes, spells and translates the notation; guesses the key.
+- **`sheet.js`**: the whole text. `parseSheet()` turns any format into the same lines, `transposeSheet()` moves them and
+  `wordsOf()` cuts them in cells that carry the chord and its syllable together. Screen and PDF draw these cells, so the
+  alignment does not depend on a monospaced font or on the width of the page.
+- **`arrangement.js`**: sounding key, shape and capo. Everything that shows a song goes through `arrange()`.
+- **`setlists.js`**: order, time and the key of the night. **`stage.js`**: scroll position and beats as pure functions of time.
+- **`src/ui/product.js`** lists routes and screens; `main.js` only starts them, so that the tests open the same product.
+- **`src/ui/stage/`** receives the browser features (screen lock, audio, frames) as parameters, to be tested without them.
+- **`src/ui/screens/stage.js`** has the only module-level state: the function that closes the stage that is open. The frame of
+  the app swaps screens without telling the old one.
 
 ## Where to put new code
 
@@ -31,7 +50,8 @@ __PRODUCT_LAYERS__
 | --- | --- |
 | Rule or calculation | `src/domain/` |
 | Screen | `src/ui/screens/`, registered in `src/ui/main.js` |
-| PDF of the product | `src/domain/`, with `createReport()` |
+| PDF of the product | `src/domain/documents.js`, with `createReport()` |
+| Something of the stage | the math in `src/domain/stage.js`, the browser part in `src/ui/stage/` |
 | Guide or page | a file in `content/guides/` or `content/pages/` |
 | Color, font | `src/css/theme.css` |
 | Something every sibling project would use | `src/core/` or `src/ui/kit/`, in all of them |

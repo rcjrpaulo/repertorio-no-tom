@@ -1,6 +1,9 @@
 # Repertório no Tom: guide for agents
 
-__ONE_PARAGRAPH: what it is, for whom, and the worst possible defect here.__
+Folder of chord sheets and setlists for musicians who play in bars, weddings and churches, and for teachers. The person pastes
+their own songs, transposes them, keeps the key of each singer, builds the show by time and plays from a dark full-screen
+stage mode, offline. The worst possible defect is a **wrong chord, or a chord over the wrong syllable, on the stage**: nobody
+checks it there. The second worst is losing a song.
 
 Static site + offline web app (plain JavaScript, no framework) and a small Android shell that packages the same app.
 There is no server, database or login.
@@ -30,7 +33,12 @@ There is no server, database or login.
 6. **Honest sales**: no fake urgency, testimonial or counter. Sales only turn on with the legal data of the seller.
 7. **No production dependency.** A new tool goes into `devDependencies`, with an exact version.
 8. **The private license key and the signing key never enter the repository.**
-__PRODUCT_RESTRICTIONS__
+9. **No protected work, ever**: no line of lyrics or chord sheet of someone else in code, test, guide, example or screenshot.
+   Only text written for this project or in the public domain, with the authors' dates in `docs/agents/domain.md`.
+10. **The app never fetches or suggests songs.** The person brings their own; the site says so, with the law.
+11. **The text typed by the person is never rewritten.** Key, capo and notation only change what is shown and exported. Read the
+    textarea directly: `readForm()` trims, and the spaces before the first chord are its position.
+12. **The stage must be closed by whoever replaces it**: timers, sound, keyboard and screen lock live outside the page.
 
 ## Language
 
@@ -50,6 +58,7 @@ src/core/           shared tools: money, dates, PDF, QR, Pix, license, backup
 src/domain/         rules of this product
 src/ui/kit/         interface shared by every screen: elements, fields, routes, settings, sale
 src/ui/screens/     screens of this product
+src/ui/stage/       parts of the stage mode: scroll, metronome, screen lock, controls
 src/site/           generation of the pages
 src/css/            theme.css (identity) and site.css (structure)
 scripts/            build, check, serve, images, license, e2e
