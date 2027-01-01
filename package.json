@@ -2,7 +2,7 @@
   "name": "repertorio-no-tom",
   "version": "1.0.0",
   "private": true,
-  "description": "Template of the offline tools",
+  "description": "Offline chord sheets, setlists and stage mode for Brazilian musicians",
   "type": "module",
   "engines": {
     "node": ">=22.22.1"
