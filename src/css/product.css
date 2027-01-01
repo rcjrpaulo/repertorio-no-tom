@@ -202,7 +202,7 @@ a.row-link:hover strong {
 }
 
 /* ---------- setlist ---------- */
-.order-list > li {
+.list.order-list > li {
   flex-wrap: nowrap;
   gap: 0.4rem;
   padding: 0.4rem 0;
@@ -244,6 +244,14 @@ a.row-link:hover strong {
 .order-buttons .button {
   width: 2.5rem;
   padding: 0;
+}
+@media (max-width: 26rem) {
+  .order-buttons {
+    flex-direction: column;
+  }
+  .order-buttons .button {
+    min-height: 2.1rem;
+  }
 }
 .paper-row + .paper-row {
   margin-top: 1rem;
@@ -386,4 +394,73 @@ body:has(.stage) .app-nav {
 .stage-tool:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* ---------- site ---------- */
+.prose pre {
+  overflow-x: auto;
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  font:
+    0.9rem/1.5 ui-monospace,
+    'Roboto Mono',
+    Menlo,
+    Consolas,
+    monospace;
+}
+.hero {
+  padding: 1.5rem 0 2rem;
+}
+.hero h1 {
+  max-width: 24ch;
+}
+ol.prose {
+  padding-left: 1.3rem;
+}
+ol.prose li {
+  margin-bottom: 0.5rem;
+}
+.features h3 {
+  font-size: 1.1rem;
+}
+.faq {
+  margin-top: 2rem;
+}
+.hero-demo {
+  --chord: #ffc04d;
+  margin: 1rem 0 0;
+  padding: 1.2rem 1.3rem;
+  border-radius: var(--radius);
+  background: #000;
+  color: #fff;
+  font-size: 1.25rem;
+}
+.hero-demo p {
+  margin: 0;
+}
+.hero-demo .hero-demo-title {
+  font: 700 1.1rem var(--font-title);
+}
+.hero-demo .hero-demo-key {
+  margin-bottom: 0.8rem;
+  color: var(--chord);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.hero-demo figcaption {
+  margin-top: 1rem;
+  color: #c9c2b8;
+  font-size: 0.85rem;
+}
+@media (min-width: 60rem) {
+  .hero.with-demo {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .is-site .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

@@ -1,0 +1,62 @@
+---
+title: ChordPro explicado: a cifra que não sai do lugar
+description: O que é o formato ChordPro, como escrever acordes entre colchetes, as diretivas mais úteis e como converter uma cifra comum sem perder o alinhamento.
+---
+<p>Você cola uma cifra em uma mensagem e os acordes saem todos do lugar. O motivo é simples: na cifra comum, a posição do acorde é feita de espaços. Se a letra do outro aparelho tem outra largura, tudo escorrega. O ChordPro resolve isso escrevendo o acorde <strong>dentro</strong> da letra.</p>
+
+<h2>A ideia em um exemplo</h2>
+<p>Cifra comum, com um verso escrito para este guia:</p>
+<pre tabindex="0">G                   Em7
+Domingo acorda estendido no varal</pre>
+<p>A mesma linha em ChordPro:</p>
+<pre tabindex="0">[G]Domingo acorda esten[Em7]dido no varal</pre>
+<p>O acorde fica entre colchetes, logo antes da sílaba em que entra. Quem abre o arquivo, seja um app ou um programa de computador, desenha o acorde em cima dela. Como a posição está presa à sílaba, tanto faz o tamanho da letra. A <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" rel="noopener noreferrer">apresentação oficial do formato</a>, em inglês, mostra outros exemplos.</p>
+
+<h2>As diretivas que valem a pena</h2>
+<p>Linhas entre chaves guardam informações sobre a música. Cada uma se chama diretiva. Estas são as mais úteis, e a <a href="https://www.chordpro.org/chordpro/chordpro-directives/" rel="noopener noreferrer">lista completa</a> está no site oficial:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Diretivas do ChordPro"><table>
+<thead><tr><th scope="col">Escreva</th><th scope="col">Atalho</th><th scope="col">Para quê</th></tr></thead>
+<tbody>
+<tr><td>{title: Nome}</td><td>{t: Nome}</td><td>Título da música</td></tr>
+<tr><td>{artist: Nome}</td><td></td><td>Artista</td></tr>
+<tr><td>{key: G}</td><td></td><td>Tom dos acordes escritos</td></tr>
+<tr><td>{capo: 2}</td><td></td><td>Casa do capotraste</td></tr>
+<tr><td>{tempo: 96}</td><td></td><td>Andamento, em BPM</td></tr>
+<tr><td>{comment: Refrão}</td><td>{c: Refrão}</td><td>Um aviso no meio da música</td></tr>
+<tr><td>{start_of_chorus}</td><td>{soc}</td><td>Começo do refrão. Termina em {end_of_chorus} ou {eoc}</td></tr>
+<tr><td>{start_of_tab}</td><td>{sot}</td><td>Começo de tablatura. Termina em {end_of_tab} ou {eot}</td></tr>
+<tr><td>{new_song}</td><td>{ns}</td><td>Separa duas músicas no mesmo arquivo</td></tr>
+</tbody></table></div>
+<p>Linhas que começam com # são anotações para quem edita o arquivo e não aparecem na cifra.</p>
+
+<h2>Tom e capotraste: a dúvida clássica</h2>
+<p>No ChordPro, <a href="https://www.chordpro.org/chordpro/directives-key/" rel="noopener noreferrer">o tom é o dos acordes escritos</a>, e não o que soa. Com {key: C} e {capo: 2}, a mão faz C e o público ouve D. O Repertório no Tom segue a mesma regra ao abrir e ao salvar.</p>
+
+<h2>Um arquivo inteiro</h2>
+<pre tabindex="0">{title: Varal de Domingo}
+{artist: Exemplo do app}
+{key: G}
+{tempo: 96}
+
+{comment: Estrofe}
+[G]Domingo acorda esten[Em7]dido no varal
+[Am7]Camisa branca conver[D7]sando com o quintal</pre>
+<p>Salve como texto simples, com a extensão <strong>.cho</strong>, que é a recomendada pelo projeto. Arquivos .crd, .chopro, .chord e .pro também são comuns.</p>
+
+<h2>Convertendo uma cifra comum</h2>
+<p>À mão, leia da direita para a esquerda. Comece pelo último acorde da linha e insira cada um na letra. Assim, o que você já inseriu não muda a posição dos que faltam.</p>
+<p>No app é mais rápido:</p>
+<ol>
+<li>Adicione a música e cole a cifra como ela está, com os acordes em cima da letra.</li>
+<li>Toque em <strong>Conferir a cifra</strong> e veja se cada acorde caiu na sílaba certa.</li>
+<li>Guarde, abra a música e baixe em <strong>ChordPro (.cho)</strong>.</li>
+</ol>
+<p>Se o texto colado veio desalinhado, ele já perdeu a posição no caminho. Aí não há conversão automática que adivinhe: corrija os espaços ou escreva direto com colchetes.</p>
+
+<h2>Dúvidas comuns</h2>
+<h3>Preciso de um programa especial?</h3>
+<p>Não. Qualquer editor de texto serve. Só evite salvar como documento de escritório, com formatação.</p>
+<h3>Meu arquivo abriu com símbolos estranhos no lugar dos acentos</h3>
+<p>Ele foi salvo em uma codificação antiga. Ao importar, o app tenta reconhecer as duas mais comuns. Em outros programas, salve de novo em UTF-8.</p>
+<h3>O que o app não lê?</h3>
+<p>Ele lê a parte do formato usada no dia a dia. Diagramas de acordes, fontes, cores e colunas são ignorados, sem apagar a letra nem os acordes.</p>

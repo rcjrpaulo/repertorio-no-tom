@@ -1,1 +1,34 @@
-[{ "question": "Preciso de internet?", "answer": "Só na primeira visita. Depois o app abre sem conexão." }]
+[
+  {
+    "question": "Precisa de internet no lugar do show?",
+    "answer": "Não. Abra o app uma vez com internet, em casa. Depois ele abre sem sinal, com todas as suas músicas. Vale testar em modo avião antes da primeira noite."
+  },
+  {
+    "question": "O app já vem com letras e cifras?",
+    "answer": "Não, e também não busca na internet. Letra e música são protegidas por direito autoral. O exemplo traz três músicas escritas para o app e uma em domínio público, para você conhecer as funções."
+  },
+  {
+    "question": "Como ele sabe o que é acorde e o que é letra?",
+    "answer": "Uma linha só vira linha de acordes quando tudo nela é acorde ou sinal, como barra e repetição. Por isso o \"E\" de \"E a noite vem\" continua sendo palavra. Se alguma linha sair errada, use o formato ChordPro, com o acorde entre colchetes."
+  },
+  {
+    "question": "Funciona com pedal Bluetooth?",
+    "answer": "Funciona com pedais que se comportam como teclado e enviam setas ou Page Up e Page Down. Seta para a direita passa para a próxima música. Page Down rola a cifra e, no fim dela, passa para a próxima. Teste o seu antes do show."
+  },
+  {
+    "question": "A tela apaga no meio da música?",
+    "answer": "No modo palco o app pede ao aparelho para manter a tela acesa. Navegadores antigos não têm esse recurso, e alguns aparelhos recusam com bateria baixa. Nesses casos aparece um aviso, e o caminho é aumentar o tempo de tela nos ajustes do aparelho."
+  },
+  {
+    "question": "Como passo minhas músicas para outro aparelho?",
+    "answer": "Em Ajustes, toque em Baixar backup e leve o arquivo para o outro aparelho. Lá, toque em Restaurar backup. Atenção: restaurar troca tudo o que estiver no segundo aparelho."
+  },
+  {
+    "question": "Se eu mudar o tom, perco a cifra original?",
+    "answer": "Não. O que você escreveu fica guardado como está. O tom escolhido só muda o que aparece na tela, no palco e nos PDFs."
+  },
+  {
+    "question": "Serve para outros instrumentos além do violão?",
+    "answer": "Serve para quem lê cifra: teclado, guitarra, baixo, ukulele, cavaquinho. O app não desenha a posição dos dedos nem escreve partitura, e as sugestões de capotraste são para violão e guitarra."
+  }
+]
