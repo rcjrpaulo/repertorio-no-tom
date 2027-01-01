@@ -334,3 +334,15 @@ test('a metronome stopped while waiting for the sound stays stopped', async () =
   assert.equal(log.clicks.length, 0);
   metronome.close();
 });
+
+test('inside the Android app the window is kept on and released', () => {
+  const log = [];
+  const release = keepScreenOn(state => log.push(state), {
+    api: null,
+    page: null,
+    shell: { keepScreenOn: on => log.push(on) },
+  });
+  assert.deepEqual(log, [true, 'on']);
+  release();
+  assert.deepEqual(log, [true, 'on', false]);
+});

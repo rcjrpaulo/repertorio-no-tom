@@ -5,6 +5,7 @@ import android.content.ClipData
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.view.WindowManager
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -65,6 +66,15 @@ class ShellTest {
     }
 
     @Test
+    fun `the screen stays on only while the page asks`() {
+        val flag = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+        for (on in listOf(true, false)) {
+            FileBridge(activity).keepScreenOn(on)
+            assertEquals(on, activity.window.attributes.flags and flag != 0)
+        }
+    }
+
+    @Test
     fun `only known kinds of link open outside`() {
         assertTrue(FileBridge.openOutside(activity, Uri.parse("https://wa.me/?text=oi")))
         assertEquals(Intent.ACTION_VIEW, shadowOf(activity).nextStartedActivity.action)
@@ -84,6 +94,20 @@ class ShellTest {
         pick(Intent().apply { clipData = ClipData.newRawUri("", a).apply { addItem(ClipData.Item(b)) } }, Activity.RESULT_OK)
         pick(null, Activity.RESULT_CANCELED)
         assertEquals(listOf(listOf(a), listOf(a, b), null), chosen)
+    }
+
+    @Test
+    fun `a photo taken with the camera goes to the page and a cancelled one leaves no trace`() {
+        val answers = mutableListOf<List<Uri>?>()
+        for (result in listOf(Activity.RESULT_OK, Activity.RESULT_CANCELED)) {
+            activity.web.webChromeClient!!.onShowFileChooser(activity.web, { answers += it?.toList() }, Params)
+            val chooser = shadowOf(activity).nextStartedActivityForResult.intent
+            assertTrue(chooser.hasExtra(Intent.EXTRA_INITIAL_INTENTS))
+            shadowOf(activity).receiveResult(chooser, result, null)
+        }
+        assertEquals("media", answers[0]!!.single().authority)
+        assertNull(answers[1])
+        assertEquals(1, shadowOf(activity.contentResolver).deleteStatements.size)
     }
 
     private object Params : android.webkit.WebChromeClient.FileChooserParams() {

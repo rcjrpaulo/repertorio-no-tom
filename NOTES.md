@@ -35,8 +35,8 @@ ecad.org.br, and agrees with articles 68 and 110 of the law. **Open both pages b
 ## Open
 
 - Real Bluetooth pedal, real Android phone and iPhone: not tested. The keys were tested in Chrome on a computer.
-- **Screen lock inside the Android package**: no source found about `navigator.wakeLock` in WebView. If it is missing, the stage shows
-  the notice. The fix belongs to the shared shell: a bridge function that sets `FLAG_KEEP_SCREEN_ON` while the stage is open.
+- **Screen lock inside the Android package**: the app asks the window itself (`AndroidShell.keepScreenOn`). Checked on 2027-01-01 in
+  the emulator (API 37) with a screen timeout of 15 s: on after 30 s on the stage, off outside it and after leaving.
 - Full screen inside the Android package also depends on the shell (`onShowCustomView`). The stage covers the page without it.
 - A musician should read the chords of the original songs and the guides.
 - Chord diagrams, editing by dragging chords and sharing a setlist between devices were left out.

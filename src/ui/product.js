@@ -21,6 +21,14 @@ export const product = {
     ['repertorios', 'Repertórios'],
     ['cantores', 'Cantores'],
   ],
+  sections: {
+    musica: '',
+    editar: '',
+    repertorio: 'repertorios',
+    dados: 'repertorios',
+    escolher: 'repertorios',
+    item: 'repertorios',
+  },
   screens: {
     '': songsScreen,
     musica: songScreen,
